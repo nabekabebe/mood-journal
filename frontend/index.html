@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Journal - AI-Powered Emotion Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Landing Page -->
+        <div id="landing-page" class="page active">
+            <header class="hero-header">
+                <nav class="navbar">
+                    <div class="nav-brand">
+                        <i class="fas fa-heart-pulse"></i>
+                        <span>Mood Journal</span>
+                    </div>
+                    <div class="nav-actions">
+                        <button class="btn btn-ghost" onclick="showLogin()">Login</button>
+                        <button class="btn btn-primary" onclick="showRegister()">Get Started</button>
+                    </div>
+                </nav>
+                
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="sdg-badge">
+                            <i class="fas fa-heart"></i>
+                            <span>UN SDG 3: Good Health & Well-being</span>
+                        </div>
+                        <h1>Track Your Emotions with AI-Powered Insights</h1>
+                        <p>Discover patterns in your mood, get friendly AI feedback, and improve your mental well-being through daily journaling.</p>
+                        <div class="hero-features">
+                            <div class="feature">
+                                <i class="fas fa-brain"></i>
+                                <span>AI Sentiment Analysis</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Mood Trends</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-lock"></i>
+                                <span>Secure & Private</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-hero" onclick="showRegister()">
+                            Start Your Journey
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="mood-preview">
+                            <div class="mood-card positive">
+                                <div class="mood-emoji">🌞</div>
+                                <div class="mood-text">Great vibes today!</div>
+                            </div>
+                            <div class="mood-card neutral">
+                                <div class="mood-emoji">🌿</div>
+                                <div class="mood-text">Calm and steady</div>
+                            </div>
+                            <div class="mood-card caring">
+                                <div class="mood-emoji">💙</div>
+                                <div class="mood-text">You're not alone</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page auth-page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <button class="back-btn" onclick="showLanding()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="auth-brand">
+                        <i class="fas fa-heart-pulse"></i>
+                        <span>Mood Journal</span>
+                    </div>
+                </div>
+                
+                <div class="auth-form">
+                    <h2>Welcome Back</h2>
+                    <p>Continue your emotional wellness journey</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Username or Email</label>
+                            <input type="text" id="login-username" name="username" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="showRegister()">Sign up</a></p>
+                        <div class="demo-accounts">
+                            <p class="demo-label">Demo Accounts:</p>
+                            <button class="btn btn-ghost btn-small" onclick="fillDemoLogin()">
+                                Demo User (Free Plan)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="page auth-page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <button class="back-btn" onclick="showLanding()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <div class="auth-brand">
+                        <i class="fas fa-heart-pulse"></i>
+                        <span>Mood Journal</span>
+                    </div>
+                </div>
+                
+                <div class="auth-form">
+                    <h2>Start Your Journey</h2>
+                    <p>Create your account and begin tracking your emotional wellness</p>
+                    
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-username">Username</label>
+                            <input type="text" id="register-username" name="username" required 
+                                   placeholder="3-50 characters, letters, numbers, underscore">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" name="password" required 
+                                   placeholder="Min 8 chars, letter + number">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="showLogin()">Sign in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

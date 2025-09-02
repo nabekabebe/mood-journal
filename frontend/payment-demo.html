@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Demo - IntaSend</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="payment-demo-container">
+        <div class="payment-card">
+            <div class="payment-header">
+                <div class="intasend-logo">
+                    <i class="fas fa-credit-card"></i>
+                    <span>IntaSend Payment Gateway</span>
+                </div>
+                <div class="demo-badge">DEMO MODE</div>
+            </div>
+            
+            <div class="payment-details">
+                <h3>Complete Your Purchase</h3>
+                <div class="purchase-info">
+                    <div class="item">
+                        <span class="label">Item:</span>
+                        <span class="value">Mood Journal Pro Plan</span>
+                    </div>
+                    <div class="item">
+                        <span class="label">Amount:</span>
+                        <span class="value">KES 500.00</span>
+                    </div>
+                    <div class="item">
+                        <span class="label">Billing:</span>
+                        <span class="value">Monthly Subscription</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-methods">
+                <h4>Choose Payment Method</h4>
+                <div class="payment-options">
+                    <div class="payment-option active" data-method="mpesa">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>M-Pesa</span>
+                    </div>
+                    <div class="payment-option" data-method="airtel">
+                        <i class="fas fa-phone"></i>
+                        <span>Airtel Money</span>
+                    </div>
+                    <div class="payment-option" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Debit/Credit Card</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-form">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+254 7XX XXX XXX" value="+254 712 345 678">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com" value="demo@moodjournal.com">
+                </div>
+                
+                <div class="security-info">
+                    <div class="security-item">
+                        <i class="fas fa-lock"></i>
+                        <span>256-bit SSL Encryption</span>
+                    </div>
+                    <div class="security-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>PCI DSS Compliant</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-actions">
+                <button class="btn btn-primary btn-full" onclick="simulatePayment()">
+                    <i class="fas fa-credit-card"></i>
+                    Pay KES 500.00
+                </button>
+                
+                <button class="btn btn-ghost btn-full" onclick="cancelPayment()">
+                    Cancel Payment
+                </button>
+            </div>
+            
+            <div class="payment-footer">
+                <p>By completing this payment, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+                <p class="demo-note">
+                    <i class="fas fa-info-circle"></i>
+                    This is a demo payment. No actual charges will be made.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Payment Processing Modal -->
+        <div id="processing-modal" class="payment-modal">
+            <div class="modal-content">
+                <div class="processing-animation">
+                    <div class="spinner"></div>
+                    <h4>Processing Payment...</h4>
+                    <p>Please wait while we confirm your payment with M-Pesa</p>
+                    <div class="progress-steps">
+                        <div class="step active">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Sending request</span>
+                        </div>
+                        <div class="step" id="step-2">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Check your phone</span>
+                        </div>
+                        <div class="step" id="step-3">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Confirming payment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Success Modal -->
+        <div id="success-modal" class="payment-modal">
+            <div class="modal-content">
+                <div class="success-animation">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Payment Successful!</h3>
+                    <p>Welcome to Mood Journal Pro! 🎉</p>
+                    <div class="transaction-details">
+                        <div class="detail">
+                            <span class="label">Transaction ID:</span>
+                            <span class="value" id="transaction-id">TXN123456789</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Amount:</span>
+                            <span class="value">KES 500.00</span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Status:</span>
+                            <span class="value success">Completed</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="redirectToDashboard()">
+                        Continue to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .payment-demo-container {
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-4);
+        }
+        
+        .payment-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-xl);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .intasend-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-weight: 600;
+            color: var(--primary-600);
+        }
+        
+        .demo-badge {
+            background: var(--warning-100);
+            color: var(--warning-700);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+        }
+        
+        .payment-details h3 {
+            margin-bottom: var(--space-4);
+        }
+        
+        .purchase-info {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-2);
+        }
+        
+        .item:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: var(--primary-600);
+        }
+        
+        .payment-methods h4 {
+            margin-bottom: var(--space-4);
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+        
+        .payment-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-4);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary-300);
+        }
+        
+        .payment-option.active {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+            color: var(--primary-600);
+        }
+        
+        .security-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: var(--space-4);
+            padding: var(--space-3);
+            background: var(--success-50);
+            border-radius: var(--radius-lg);
+        }
+        
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--font-size-sm);
+            color: var(--success-700);
+        }
+        
+        .payment-actions {
+            margin: var(--space-8) 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .payment-footer {
+            text-align: center;
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+        }
+        
+        .demo-note {
+            background: var(--warning-50);
+            color: var(--warning-700);
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            margin-top: var(--space-4);
+        }
+        
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .payment-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .processing-animation h4 {
+            margin: var(--space-4) 0;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-6);
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            opacity: 0.5;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .step.active {
+            opacity: 1;
+            color: var(--primary-600);
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success-500);
+            margin-bottom: var(--space-4);
+        }
+        
+        .transaction-details {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-6) 0;
+        }
+        
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-2);
+        }
+        
+        .value.success {
+            color: var(--success-600);
+            font-weight: 600;
+        }
+    </style>
+    
+    <script>
+        // Get transaction ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const transactionId = urlParams.get('transaction_id') || 'DEMO_' + Date.now();
+        
+        function simulatePayment() {
+            const processingModal = document.getElementById('processing-modal');
+            processingModal.classList.add('active');
+            
+            // Simulate payment steps
+            setTimeout(() => {
+                document.getElementById('step-2').classList.add('active');
+            }, 1500);
+            
+            setTimeout(() => {
+                document.getElementById('step-3').classList.add('active');
+            }, 3000);
+            
+            setTimeout(() => {
+                processingModal.classList.remove('active');
+                showSuccess();
+            }, 4500);
+        }
+        
+        function showSuccess() {
+            document.getElementById('transaction-id').textContent = transactionId;
+            document.getElementById('success-modal').classList.add('active');
+            
+            // Complete the payment in the backend
+            completeDemoPayment();
+        }
+        
+        async function completeDemoPayment() {
+            try {
+                const response = await fetch('/api/payment/demo-complete', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        transaction_id: transactionId
+                    })
+                });
+                
+                if (!response.ok) {
+                    console.error('Payment completion failed');
+                }
+            } catch (error) {
+                console.error('Error completing payment:', error);
+            }
+        }
+        
+        function redirectToDashboard() {
+            window.location.href = '/dashboard.html?payment=success';
+        }
+        
+        function cancelPayment() {
+            window.close();
+        }
+        
+        // Payment method selection
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

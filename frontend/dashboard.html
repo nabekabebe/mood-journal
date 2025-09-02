@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mood Journal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <i class="fas fa-heart-pulse"></i>
+                    <span>Mood Journal</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="journal">
+                    <i class="fas fa-pen-fancy"></i>
+                    <span>Journal</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="trends">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Mood Trends</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="history">
+                    <i class="fas fa-history"></i>
+                    <span>Entry History</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="upgrade">
+                    <i class="fas fa-crown"></i>
+                    <span>Upgrade</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="username" id="sidebar-username">Loading...</div>
+                        <div class="user-plan" id="sidebar-plan">Free Plan</div>
+                    </div>
+                </div>
+                <button class="btn btn-ghost btn-small" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1 id="page-title">Journal Entry</h1>
+                    <div class="header-actions">
+                        <div class="mood-streak">
+                            <i class="fas fa-fire"></i>
+                            <span id="mood-streak">7 day streak!</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Journal Tab -->
+            <section id="tab-journal" class="tab-content active">
+                <div class="journal-container">
+                    <div class="journal-form-card">
+                        <div class="card-header">
+                            <h3>How are you feeling today?</h3>
+                            <p>Write about your thoughts, experiences, and emotions</p>
+                        </div>
+                        
+                        <form id="journal-form">
+                            <div class="form-group">
+                                <textarea 
+                                    id="journal-content" 
+                                    name="content" 
+                                    placeholder="Share what's on your mind today..."
+                                    required
+                                    rows="8"></textarea>
+                                <div class="character-count">
+                                    <span id="char-count">0</span> / 5000 characters
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-sparkles"></i>
+                                Analyze My Mood
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Sentiment Feedback -->
+                    <div id="sentiment-feedback" class="sentiment-card" style="display: none;">
+                        <div class="sentiment-header">
+                            <div class="sentiment-icon" id="sentiment-icon">🌞</div>
+                            <div class="sentiment-details">
+                                <h4 id="sentiment-title">Great vibes today!</h4>
+                                <p id="sentiment-message">Your positivity is contagious! ✨</p>
+                            </div>
+                        </div>
+                        <div class="sentiment-score">
+                            <div class="score-label">Confidence</div>
+                            <div class="score-bar">
+                                <div class="score-fill" id="confidence-bar"></div>
+                            </div>
+                            <div class="score-value" id="confidence-score">85%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mood Trends Tab -->
+            <section id="tab-trends" class="tab-content">
+                <div class="trends-container">
+                    <div class="trends-header">
+                        <h3>Your Mood Journey</h3>
+                        <div class="trends-controls">
+                            <select id="trend-period" class="form-select">
+                                <option value="7">Last 7 days</option>
+                                <option value="14">Last 14 days</option>
+                                <option value="30">Last 30 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="trends-grid">
+                        <div class="trend-card">
+                            <h4>Mood Over Time</h4>
+                            <canvas id="mood-line-chart"></canvas>
+                        </div>
+                        
+                        <div class="trend-card">
+                            <h4>Sentiment Distribution</h4>
+                            <canvas id="sentiment-pie-chart"></canvas>
+                        </div>
+                        
+                        <div class="trend-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="total-entries">0</div>
+                                <div class="stat-label">Total Entries</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="avg-mood">0.0</div>
+                                <div class="stat-label">Average Mood</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="best-day">-</div>
+                                <div class="stat-label">Best Day</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Tab -->
+            <section id="tab-history" class="tab-content">
+                <div class="history-container">
+                    <div class="history-header">
+                        <h3>Journal History</h3>
+                        <div class="history-controls">
+                            <select id="history-filter" class="form-select">
+                                <option value="">All Moods</option>
+                                <option value="POSITIVE">Positive</option>
+                                <option value="NEUTRAL">Neutral</option>
+                                <option value="NEGATIVE">Negative</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="entries-list" class="entries-list">
+                        <!-- Entries will be loaded here -->
+                    </div>
+                    
+                    <div id="load-more-container" class="load-more-container">
+                        <button id="load-more-btn" class="btn btn-ghost">
+                            Load More Entries
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upgrade Tab -->
+            <section id="tab-upgrade" class="tab-content">
+                <div class="upgrade-container">
+                    <div class="upgrade-header">
+                        <h3>Upgrade to Pro</h3>
+                        <p>Unlock unlimited features and advanced insights</p>
+                    </div>
+                    
+                    <div class="plans-grid">
+                        <div class="plan-card current">
+                            <div class="plan-badge">Current Plan</div>
+                            <h4>Free Journaler</h4>
+                            <div class="plan-price">
+                                <span class="currency">KES</span>
+                                <span class="amount">0</span>
+                                <span class="period">/month</span>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> 7-day journal history</li>
+                                <li><i class="fas fa-check"></i> Basic mood tracking</li>
+                                <li><i class="fas fa-check"></i> AI sentiment analysis</li>
+                                <li><i class="fas fa-times"></i> Export journal entries</li>
+                                <li><i class="fas fa-times"></i> Unlimited history</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="plan-card pro">
+                            <div class="plan-badge pro-badge">Recommended</div>
+                            <h4>Pro Journaler</h4>
+                            <div class="plan-price">
+                                <span class="currency">KES</span>
+                                <span class="amount">500</span>
+                                <span class="period">/month</span>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> Unlimited journal history</li>
+                                <li><i class="fas fa-check"></i> Advanced mood analytics</li>
+                                <li><i class="fas fa-check"></i> AI sentiment analysis</li>
+                                <li><i class="fas fa-check"></i> Export to CSV/PDF</li>
+                                <li><i class="fas fa-check"></i> Priority support</li>
+                            </ul>
+                            <button id="upgrade-btn" class="btn btn-primary btn-full">
+                                <i class="fas fa-crown"></i>
+                                Upgrade Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="scripts.js"></script>
+    <script>
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+        });
+    </script>
+</body>
+</html>

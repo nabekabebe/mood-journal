@@ -169,4 +169,14 @@ def create_app():
 app = create_app()
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5001)
+    # Get port from environment variable (Render provides this)
+    port = int(os.environ.get('PORT', 5000))
+    
+    # Determine if we're in production
+    is_production = os.environ.get('FLASK_ENV') == 'production'
+    
+    app.run(
+        debug=not is_production,
+        host='0.0.0.0',
+        port=port
+    )

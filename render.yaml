@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: mood-journal
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    repo: https://github.com/nabekabebe/mood-journal.git
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    
+    # Environment variables for Render
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///mood_journal.db
+      - key: JOURNAL_FREE_DAYS_LIMIT
+        value: 7
+      - key: PRO_PLAN_PRICE
+        value: 500
+      - key: INTASEND_TEST_MODE
+        value: true
+      - key: INTASEND_PUBLISHABLE_KEY
+        value: demo-publishable-key
+      - key: INTASEND_SECRET_KEY
+        value: demo-secret-key
+      # HUGGINGFACE_API_KEY should be set manually in Render dashboard for security
+    
+    # Auto-deploy on pushes to main branch
+    autoDeploy: true
+    
+    # Health check
+    healthCheckPath: /api/health
+    
+    # Scaling
+    numInstances: 1
